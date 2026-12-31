@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027, meri jaan</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Fira+Code&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1b0f2e;color:#fff3da;font-family:Kalam,cursive;text-align:center;overflow-x:hidden;min-height:100vh}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+section{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:18px}
+section.on{display:flex}
+button{font:700 1.2rem Kalam,cursive;padding:12px 30px;border:0;border-radius:40px;background:#ffc857;color:#1b0f2e;cursor:pointer}
+#no{background:#6d5b8c;color:#fff;transition:transform .2s}
+pre{font:.9rem/1.9 "Fira Code",monospace;color:#7dffb2;text-align:left;white-space:pre-wrap;width:min(420px,100%)}
+h1{font-size:clamp(2.2rem,10vw,4rem);color:#ffc857;line-height:1.3}
+#clock{font:1.3rem "Fira Code",monospace}
+.card{background:#fff;padding:10px 10px 6px;color:#3a2350;width:min(330px,88vw);box-shadow:0 20px 50px #0008;transform:rotate(-3deg);transition:opacity .5s,transform .5s}
+.card img{width:100%;height:min(420px,55vh);object-fit:cover;display:block}
+.card p{font-size:1.15rem;padding-top:6px}
+.out{opacity:0;transform:rotate(8deg) scale(.85)}
+#wall{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:min(600px,100%)}
+#wall img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+p.wish{font-size:1.3rem;max-width:30ch}
+</style></head><body>
+<canvas id="fx"></canvas>
+
+<section id="s1" class="on">
+<h1>Ek update aaya hai ❤️</h1>
+<p class="wish">Love v2027 sirf meri jaan ke liye. Install karogi?</p>
+<button id="yes">Haan, install karo</button><button id="no">Nahi</button>
+</section>
+
+<section id="s2"><pre id="log"></pre></section>
+
+<section id="s3">
+<h1 id="head">Advance Happy New Year 2027</h1>
+<div id="clock"></div>
+<div class="card" id="card"><img id="pic" alt="hum dono"><p id="cap"></p></div>
+<button id="end">Aakhri surprise dekho</button>
+</section>
+
+<section id="s4">
+<h1>Happy New Year, meri jaan</h1>
+<p class="wish">2026 ki sabse achhi cheez tum thi. 2027 me bhi har din, har error aur har khushi me tumhare saath rehna hai. Koi rollback nahi, koi log out nahi.</p>
+<pre>$ git commit -m "2027 bhi tumhare saath"
+$ git push origin forever ❤️</pre>
+<div id="wall"></div>
+</section>
+
+<audio id="song" loop src="https://chaubey8700.github.io/valentine-new/Audio/Tu%20Mile%20Dil%20Khile%20Stebin%20Ben%20320%20Kbps.mp3"></audio>
+<script>
+const P=["WhatsApp Image 2026-02-13 at 10.05.23 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.24 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.24 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.24 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.25 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.25 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.26 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.26 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.26 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.27 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.27 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.27 PM (3).jpeg", "WhatsApp Image 2026-02-13 at 10.05.27 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.28 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.28 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.28 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.29 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.29 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.29 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.30 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.30 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.30 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.31 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.31 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.31 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.32 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.32 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.32 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.33 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.33 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.33 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.34 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.34 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.34 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.35 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.35 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.35 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.36 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.36 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.37 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.37 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.37 PM (3).jpeg", "WhatsApp Image 2026-02-13 at 10.05.37 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.38 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.38 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.38 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.39 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.39 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.39 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.40 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.41 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.41 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.42 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.42 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.42 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.43 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.43 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.43 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.44 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.44 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.44 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.45 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.45 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.45 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.46 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.46 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.46 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.47 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.47 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.47 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.48 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.48 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.48 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.49 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.49 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.49 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.50 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.50 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.50 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.51 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.51 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.51 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.52 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.52 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.52 PM.jpeg", "WhatsApp Image 2026-02-13 at 10.05.53 PM (1).jpeg", "WhatsApp Image 2026-02-13 at 10.05.53 PM (2).jpeg", "WhatsApp Image 2026-02-13 at 10.05.53 PM.jpeg", "WhatsApp Image 2026-02-14 at 1.09.50 AM.jpeg", "WhatsApp Image 2026-02-14 at 1.11.13 AM.jpeg"].map(n=>"https://chaubey8700.github.io/valentine-new/image/"+encodeURIComponent(n));
+const C=["Meri favourite file ❤️","Is smile ka koi backup nahi chahiye","System crash: tum bahut cute ho","Uptime: hamesha tumhare saath","Bug: tumse nazar hatti hi nahi","Admin access: mera dil, sirf tumhara"];
+const $=id=>document.getElementById(id);
+const show=id=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)};
+
+function dodge(e){e.preventDefault();$("no").style.transform=`translate(${Math.random()*200-100}px,${Math.random()*160-40}px)`}
+["pointerenter","pointerdown","click"].forEach(v=>$("no").addEventListener(v,dodge));
+
+$("yes").onclick=()=>{
+ $("song").play().catch(()=>{});show("s2");
+ const L=["$ sudo apt install love-2027","Reading memories of 2026... done","Loading 90 photos... done","Removing sad moments... done","Upgrading hugs  [##########] 100%","1 new wish found ❤️"];
+ let i=0;const t=setInterval(()=>{
+  if(i<L.length)$("log").textContent+=L[i++]+"\n";
+  else{clearInterval(t);show("s3");slide();setInterval(slide,3200)}
+ },700);
+};
+
+let k=0;
+function slide(){
+ const c=$("card");c.classList.add("out");
+ const src=P[k%P.length],im=new Image();
+ im.onload=im.onerror=()=>setTimeout(()=>{$("pic").src=src;$("cap").textContent=C[k%C.length];c.classList.remove("out");k++},400);
+ im.src=src;
+}
+
+const NY=new Date(2027,0,1).getTime();
+function tick(){
+ let s=Math.floor((NY-Date.now())/1000);
+ if(s<=0){$("head").textContent="Happy New Year 2027 ❤️";$("clock").textContent="12 baj gaye, meri jaan!";return}
+ const f=n=>String(n).padStart(2,"0");
+ $("clock").textContent=`2027 me ${f(Math.floor(s/3600))}:${f(Math.floor(s/60)%60)}:${f(s%60)} baaki`;
+}
+tick();setInterval(tick,1000);
+
+$("end").onclick=()=>{
+ show("s4");
+ if(!$("wall").children.length)P.forEach(u=>{const i=new Image();i.loading="lazy";i.src=u;i.alt="";$("wall").append(i)});
+};
+
+const cv=$("fx"),g=cv.getContext("2d");let d=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();onresize=size;
+function boom(x,y){const h=Math.random()*360;for(let i=0;i<60;i++){const a=Math.random()*6.28,v=Math.random()*4+1;d.push({x,y,u:Math.cos(a)*v,w:Math.sin(a)*v,l:60,h})}}
+setInterval(()=>{if($("s3").classList.contains("on")||$("s4").classList.contains("on"))boom(Math.random()*cv.width,Math.random()*cv.height*.5)},1100);
+addEventListener("pointerdown",e=>boom(e.clientX,e.clientY));
+(function draw(){
+ g.clearRect(0,0,cv.width,cv.height);d=d.filter(p=>p.l-->0);
+ for(const p of d){p.x+=p.u;p.y+=p.w;p.w+=.05;g.fillStyle=`hsla(${p.h},100%,70%,${p.l/60})`;g.fillRect(p.x,p.y,3,3)}
+ requestAnimationFrame(draw);
+})();
+</script></body></html>
